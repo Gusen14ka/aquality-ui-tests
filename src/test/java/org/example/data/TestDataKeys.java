@@ -1,7 +1,7 @@
 package org.example.data;
 
 import lombok.Getter;
-import org.example.data.TimerTestSchema;
+import org.example.data.schemas.TimerTestSchema;
 
 @Getter
 public final class TestDataKeys<T> {
