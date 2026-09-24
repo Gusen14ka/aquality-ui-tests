@@ -1,18 +1,20 @@
 package org.example.data;
 
 import aquality.selenium.core.utilities.ISettingsFile;
+import aquality.selenium.core.utilities.JsonSettingsFile;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.inject.Inject;
-import com.google.inject.name.Named;
+import lombok.Getter;
 
 public final class TestData {
+    @Getter
+    private static final TestData instance = new TestData();
+
     private final ObjectMapper objectMapper;
     private final ISettingsFile settingsFile;
 
-    @Inject
-    private TestData(ObjectMapper objectMapper,
-                     @Named("testData") ISettingsFile settingsFile) {
-        this.objectMapper = objectMapper;
+    private TestData() {
+        ISettingsFile settingsFile = new JsonSettingsFile(FileNames.TEST_DATA.getFileName());
+        this.objectMapper = new ObjectMapper();
         this.settingsFile = settingsFile;
     }
 
