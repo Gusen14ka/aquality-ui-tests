@@ -13,7 +13,7 @@ public final class ConfigManager {
     @Getter
     private static final ConfigManager instance = new ConfigManager();
 
-    private CustomConfigSchema customConfigSchema;
+    private final CustomConfigSchema customConfigSchema;
 
     private ConfigManager() {
         ISettingsFile settingsFile = new JsonSettingsFile(FileNames.APP_SETTINGS.getFileName());
