@@ -2,10 +2,10 @@ package org.example.data.schemas;
 
 public record CustomConfigSchema(
         String baseUrl,
-        String testDataPath,
-        int passwordLength,
+        int randomStringLength,
         int randomIntMin,
         int randomIntMax,
-        boolean maximizeWindow) {
+        boolean maximizeWindow,
+        int robotTimeout) {
 
 }
