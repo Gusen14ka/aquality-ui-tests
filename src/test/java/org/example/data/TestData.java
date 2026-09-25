@@ -10,6 +10,8 @@ import org.example.logger.Logger;
 public final class TestData {
     private static final String LOG_NAME = "TestData";
 
+    private static final String FILE_NAME = "testData.json";
+
     @Getter
     private static final TestData instance = new TestData();
 
@@ -17,7 +19,7 @@ public final class TestData {
     private final ISettingsFile settingsFile;
 
     private TestData() {
-        ISettingsFile settingsFile = new JsonSettingsFile(FileNames.TEST_DATA.getFileName());
+        ISettingsFile settingsFile = new JsonSettingsFile(FILE_NAME);
         this.objectMapper = new ObjectMapper();
         this.settingsFile = settingsFile;
     }

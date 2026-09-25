@@ -12,6 +12,7 @@ import org.example.logger.Logger;
 public final class ConfigManager {
     private static final String LOG_NAME = "ConfigManager";
 
+    private static final String FILE_NAME = "settings.json";
     private static final String CONFIG_PATH = "/customSettings";
 
     @Getter
@@ -21,7 +22,7 @@ public final class ConfigManager {
 
     private ConfigManager() {
         Logger.info(LOG_NAME, "Loading Custom Config");
-        ISettingsFile settingsFile = new JsonSettingsFile(FileNames.APP_SETTINGS.getFileName());
+        ISettingsFile settingsFile = new JsonSettingsFile(FILE_NAME);
         try {
             String json = settingsFile.getValue(CONFIG_PATH).toString();
             ObjectMapper objectMapper = new ObjectMapper();
