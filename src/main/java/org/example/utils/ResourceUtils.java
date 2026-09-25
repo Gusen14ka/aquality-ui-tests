@@ -1,0 +1,35 @@
+package org.example.utils;
+
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.net.URL;
+
+public final class ResourceUtils {
+
+    private ResourceUtils() {
+    }
+
+    public static Path getResourcePath(String resourcePath) {
+        URL resource = Thread.currentThread().getContextClassLoader().getResource(resourcePath);
+
+        if (resource == null) {
+            throw new IllegalArgumentException(
+                    "Resource not found: %s".formatted(resourcePath));
+        }
+
+        try {
+            Path path = Path.of(resource.toURI());
+
+            if (!Files.isRegularFile(path)) {
+                throw new IllegalArgumentException(
+                        "Resource is not a file: %s".formatted(resourcePath));
+            }
+
+            return path;
+        } catch (URISyntaxException e) {
+            throw new IllegalArgumentException(
+                    "Invalid resource path: %s".formatted(resourcePath), e);
+        }
+    }
+}
