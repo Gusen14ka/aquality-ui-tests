@@ -32,8 +32,8 @@ public class HelpFormTest extends BaseTest {
         Logger.info(LOG_NAME, "Closing %s".formatted(helpForm.getName()));
         helpForm.clickSendToBottom();
         Assert.assertTrue(helpForm.state().waitForNotDisplayed(
-                AqualityServices.getConfiguration()
-                        .getTimeoutConfiguration().getCondition()),
+                        AqualityServices.getConfiguration()
+                                .getTimeoutConfiguration().getCondition()),
                 "%s is still displayed".formatted(helpForm.getName()));
     }
 }

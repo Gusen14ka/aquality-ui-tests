@@ -2,8 +2,8 @@ package org.example.tests;
 
 import org.example.data.TestData;
 import org.example.logger.Logger;
-import org.example.pageobjects.pages.MainPage;
 import org.example.pageobjects.forms.TimerForm;
+import org.example.pageobjects.pages.MainPage;
 import org.example.pageobjects.pages.RegistrationPage;
 import org.example.utils.TimeUtils;
 import org.testng.Assert;
