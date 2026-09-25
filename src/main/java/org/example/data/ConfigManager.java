@@ -6,9 +6,12 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.Getter;
 import org.example.data.schemas.CustomConfigSchema;
+import org.example.logger.Logger;
 
 @Getter
 public final class ConfigManager {
+    private static final String LOG_NAME = "ConfigManager";
+
     private static final String CONFIG_PATH = "/customSettings";
 
     @Getter
@@ -17,6 +20,7 @@ public final class ConfigManager {
     private final CustomConfigSchema customConfigSchema;
 
     private ConfigManager() {
+        Logger.info(LOG_NAME, "Loading Custom Config");
         ISettingsFile settingsFile = new JsonSettingsFile(FileNames.APP_SETTINGS.getFileName());
         try {
             String json = settingsFile.getValue(CONFIG_PATH).toString();

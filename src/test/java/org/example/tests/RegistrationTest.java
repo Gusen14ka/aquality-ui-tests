@@ -1,5 +1,6 @@
 package org.example.tests;
 
+import org.example.logger.Logger;
 import org.example.data.TestData;
 import org.example.data.TestDataKeys;
 import org.example.data.schemas.RegistrationTestSchema;
@@ -17,12 +18,16 @@ import java.util.Collections;
 import java.util.List;
 
 public class RegistrationTest extends BaseTest {
+    private static final String LOG_NAME = "Registration Test";
     @Test
     public void registrationTest() {
+        Logger.info(LOG_NAME, "Starting test");
+        Logger.info(LOG_NAME, "Opening Main Page");
         MainPage mainPage = new MainPage();
         Assert.assertTrue(mainPage.state().isDisplayed(),
                 "Main page is not displayed");
 
+        Logger.info(LOG_NAME, "Switching to Registration Page");
         mainPage.clickStartLink();
         RegistrationPage registrationPage = new RegistrationPage();
         Assert.assertTrue(registrationPage.state().isDisplayed(),
@@ -44,6 +49,7 @@ public class RegistrationTest extends BaseTest {
         loginForm.uncheckAcceptTermsAndConditionsCheckBox();
         loginForm.clickNextStepButton();
 
+        Logger.info(LOG_NAME, "Switching to Avatar and Interests Form");
         AvatarForm avatarForm = registrationPage.getAvatarForm();
         Assert.assertTrue(avatarForm.state().isDisplayed(),
                 "Avatar form is not displayed");
@@ -58,6 +64,7 @@ public class RegistrationTest extends BaseTest {
         avatarForm.selectInterests(interests.subList(0, testData.countInterestToSelect()));
         avatarForm.clickNextStepButton();
 
+        Logger.info(LOG_NAME, "Switching to Personal Details Form");
         PersonalDetailsForm personalDetailsForm = registrationPage.getPersonalDetailsForm();
         Assert.assertTrue(personalDetailsForm.state().isDisplayed(),
                 "PersonalDetails form is not displayed");

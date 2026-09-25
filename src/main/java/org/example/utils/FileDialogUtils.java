@@ -1,6 +1,7 @@
 package org.example.utils;
 
 import org.example.data.ConfigManager;
+import org.example.logger.Logger;
 
 import java.awt.AWTException;
 import java.awt.Robot;
@@ -10,12 +11,13 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public final class FileDialogUtils {
+    private static final String LOG_NAME = "FileDialogUtils";
 
     private FileDialogUtils() {
     }
 
     public static void selectFile(Path path) {
-
+        Logger.info(LOG_NAME, "Selecting File: %s".formatted(path.toString()));
         if (!Files.isRegularFile(path)) {
             throw new IllegalArgumentException(
                     "File not found: %s".formatted(path));

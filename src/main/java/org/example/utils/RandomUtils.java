@@ -1,6 +1,7 @@
 package org.example.utils;
 
 import org.example.data.ConfigManager;
+import org.example.logger.Logger;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -8,6 +9,8 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 public final class RandomUtils {
+    private static final String LOG_NAME = "RandomUtils";
+
     private static final String LOWERCASE = "abcdefghijklmnopqrstuvwxyz";
     private static final String UPPERCASE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     private static final String DIGITS = "0123456789";
@@ -22,6 +25,7 @@ public final class RandomUtils {
     }
 
     public static String generateString(List<String> charSets, int len) {
+        Logger.info(LOG_NAME, "Generating Random String");
         if (charSets == null || charSets.isEmpty()) {
             throw new IllegalArgumentException("Character sets must not be empty");
         }
@@ -64,6 +68,7 @@ public final class RandomUtils {
     }
 
     public static int getRandomInt(int min, int max) {
+        Logger.info(LOG_NAME, "Generating Random Int");
         return ThreadLocalRandom.current().nextInt(min, max + 1);
     }
 }

@@ -5,8 +5,11 @@ import aquality.selenium.core.utilities.JsonSettingsFile;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.Getter;
+import org.example.logger.Logger;
 
 public final class TestData {
+    private static final  String LOG_NAME = "TestData";
+
     @Getter
     private static final TestData instance = new TestData();
 
@@ -20,6 +23,7 @@ public final class TestData {
     }
 
     public <T> T getTestSchema(TestDataKeys<T> key) {
+        Logger.info(LOG_NAME, "Loading Test Schema: %s".formatted(key.getKey()));
         try {
             String json = settingsFile.getValue(key.getKey()).toString();
             return objectMapper.readValue(json, key.getClazz());
