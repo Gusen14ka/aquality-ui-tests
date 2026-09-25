@@ -5,8 +5,11 @@ import org.example.logger.Logger;
 import org.example.pageobjects.pages.MainPage;
 import org.example.pageobjects.forms.TimerForm;
 import org.example.pageobjects.pages.RegistrationPage;
+import org.example.utils.TimeUtils;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.time.LocalTime;
 
 public class TimerTest extends BaseTest {
     private static final String LOG_NAME = "Timer Test";
@@ -29,9 +32,9 @@ public class TimerTest extends BaseTest {
         Assert.assertTrue(timerForm.state().waitForDisplayed(),
                 "%s is not displayed".formatted(timerForm.getName()));
 
-        String timerValue = timerForm.getTimerValue();
+        LocalTime timerValue = timerForm.getTimerValue();
         Assert.assertEquals(timerValue,
-                TestData.getInstance().getTimerTestSchema().timerInitValue(),
+                TimeUtils.parseTime(TestData.getInstance().getTimerTestSchema().timerInitValue()),
                 "Timer value is not correct.");
     }
 }

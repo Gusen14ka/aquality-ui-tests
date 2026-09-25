@@ -4,7 +4,10 @@ import aquality.selenium.browser.AqualityServices;
 import aquality.selenium.elements.interfaces.ILabel;
 import aquality.selenium.forms.Form;
 import lombok.Getter;
+import org.example.utils.TimeUtils;
 import org.openqa.selenium.By;
+
+import java.time.LocalTime;
 
 @Getter
 public class TimerForm extends Form {
@@ -20,7 +23,7 @@ public class TimerForm extends Form {
         super(TIMER_LOCATOR, "Timer form");
     }
 
-    public String getTimerValue() {
-        return timer.getText();
+    public LocalTime getTimerValue() {
+        return TimeUtils.parseTime(timer.getText());
     }
 }
