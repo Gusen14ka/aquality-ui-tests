@@ -1,7 +1,6 @@
 package org.example.tests;
 
 import org.example.data.TestData;
-import org.example.data.TestDataKeys;
 import org.example.data.schemas.RegistrationTestSchema;
 import org.example.logger.Logger;
 import org.example.pageobjects.pages.AvatarPage;
@@ -51,8 +50,7 @@ public class RegistrationTest extends BaseTest {
         Assert.assertTrue(avatarPage.state().waitForDisplayed(),
                 "%s is not displayed".formatted(avatarPage.getName()));
 
-        RegistrationTestSchema testData = TestData.getInstance()
-                .getTestSchema(TestDataKeys.registrationTestKey);
+        RegistrationTestSchema testData = TestData.getInstance().getRegistrationTestSchema();
 
         avatarPage.uploadAvatar(testData.avatarFilePath());
         List<String> interests = new ArrayList<>(avatarPage.getInterestsIdentities());

@@ -1,7 +1,6 @@
 package org.example.tests;
 
 import org.example.data.TestData;
-import org.example.data.TestDataKeys;
 import org.example.logger.Logger;
 import org.example.pageobjects.pages.MainPage;
 import org.example.pageobjects.forms.TimerForm;
@@ -32,7 +31,7 @@ public class TimerTest extends BaseTest {
 
         String timerValue = timerForm.getTimerValue();
         Assert.assertEquals(timerValue,
-                TestData.getInstance().getTestSchema(TestDataKeys.timerTestKey).timerInitValue(),
+                TestData.getInstance().getTimerTestSchema().timerInitValue(),
                 "Timer value is not correct.");
     }
 }
