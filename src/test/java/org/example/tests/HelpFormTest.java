@@ -1,5 +1,6 @@
 package org.example.tests;
 
+import aquality.selenium.browser.AqualityServices;
 import org.example.logger.Logger;
 import org.example.pageobjects.forms.HelpForm;
 import org.example.pageobjects.pages.MainPage;
@@ -29,8 +30,10 @@ public class HelpFormTest extends BaseTest {
                 "Help form is not displayed");
 
         Logger.info(LOG_NAME, "Closing Help Form");
-        helpForm.sendToBottom();
-        Assert.assertFalse(helpForm.state().isDisplayed(),
+        helpForm.clickSendToBottom();
+        Assert.assertTrue(helpForm.state().waitForNotDisplayed(
+                AqualityServices.getConfiguration()
+                        .getTimeoutConfiguration().getCondition()),
                 "Help form is still displayed");
     }
 }
