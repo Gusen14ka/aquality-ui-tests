@@ -14,26 +14,26 @@ public class HelpFormTest extends BaseTest {
     @Test
     public void testHelpForm() {
         Logger.info(LOG_NAME, "Starting test");
-        Logger.info(LOG_NAME, "Opening Main Page");
         MainPage mainPage = new MainPage();
+        Logger.info(LOG_NAME, "Opening %s".formatted(mainPage.getName()));
         Assert.assertTrue(mainPage.state().waitForDisplayed(),
-                "Main page is not displayed");
+                "%s is not displayed".formatted(mainPage.getName()));
 
-        Logger.info(LOG_NAME, "Switching to Registration Page");
         mainPage.clickStartLink();
         RegistrationPage registrationPage = new RegistrationPage();
+        Logger.info(LOG_NAME, "Switching to %s".formatted(registrationPage.getName()));
         Assert.assertTrue(registrationPage.state().waitForDisplayed(),
-                "Registration page is not displayed");
+                "%s is not displayed".formatted(registrationPage.getName()));
 
         HelpForm helpForm = registrationPage.getHelpForm();
         Assert.assertTrue(helpForm.state().waitForDisplayed(),
                 "Help form is not displayed");
 
-        Logger.info(LOG_NAME, "Closing Help Form");
+        Logger.info(LOG_NAME, "Closing %s".formatted(helpForm.getName()));
         helpForm.clickSendToBottom();
         Assert.assertTrue(helpForm.state().waitForNotDisplayed(
                 AqualityServices.getConfiguration()
                         .getTimeoutConfiguration().getCondition()),
-                "Help form is still displayed");
+                "%s is still displayed".formatted(helpForm.getName()));
     }
 }

@@ -13,25 +13,25 @@ public class CookiesFormTest extends BaseTest {
     @Test
     public void testCookiesForm() {
         Logger.info(LOG_NAME, "Starting test");
-        Logger.info(LOG_NAME, "Opening Main Page");
         MainPage mainPage = new MainPage();
+        Logger.info(LOG_NAME, "Opening %s".formatted(mainPage.getName()));
         Assert.assertTrue(mainPage.state().waitForDisplayed(),
-                "Main page is not displayed");
+                "%s is not displayed".formatted(mainPage.getName()));
 
-        Logger.info(LOG_NAME, "Switching to Registration Page");
         mainPage.clickStartLink();
         RegistrationPage registrationPage = new RegistrationPage();
+        Logger.info(LOG_NAME, "Switching to %s".formatted(registrationPage.getName()));
         Assert.assertTrue(registrationPage.state().waitForDisplayed(),
-                "Registration page is not displayed");
+                "%s is not displayed".formatted(registrationPage.getName()));
 
         CookiesForm cookiesForm = registrationPage.getCookiesForm();
-        Logger.info(LOG_NAME, "Waiting for cookies form");
+        Logger.info(LOG_NAME, "Waiting for %s".formatted(cookiesForm.getName()));
         Assert.assertTrue(cookiesForm.state().waitForDisplayed(),
-                "Cookies form did not appear");
+                "%s did not appear".formatted(cookiesForm.getName()));
 
         Logger.info(LOG_NAME, "Accepting cookies");
         cookiesForm.acceptCookies();
-        Assert.assertFalse(cookiesForm.state().waitForNotDisplayed(),
-                "Cookies form is still displayed");
+        Assert.assertTrue(cookiesForm.state().waitForNotDisplayed(),
+                "%s is still displayed".formatted(cookiesForm.getName()));
     }
 }

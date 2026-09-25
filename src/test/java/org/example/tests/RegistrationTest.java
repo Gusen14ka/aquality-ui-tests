@@ -4,10 +4,9 @@ import org.example.data.TestData;
 import org.example.data.TestDataKeys;
 import org.example.data.schemas.RegistrationTestSchema;
 import org.example.logger.Logger;
-import org.example.pageobjects.forms.AvatarForm;
-import org.example.pageobjects.forms.LoginForm;
-import org.example.pageobjects.forms.PersonalDetailsForm;
+import org.example.pageobjects.pages.AvatarPage;
 import org.example.pageobjects.pages.MainPage;
+import org.example.pageobjects.pages.PersonalDetailsPage;
 import org.example.pageobjects.pages.RegistrationPage;
 import org.example.utils.RandomUtils;
 import org.testng.Assert;
@@ -23,52 +22,49 @@ public class RegistrationTest extends BaseTest {
     @Test
     public void registrationTest() {
         Logger.info(LOG_NAME, "Starting test");
-        Logger.info(LOG_NAME, "Opening Main Page");
         MainPage mainPage = new MainPage();
+        Logger.info(LOG_NAME, "Opening %s".formatted(mainPage.getName()));
         Assert.assertTrue(mainPage.state().waitForDisplayed(),
-                "Main page is not displayed");
+                "%s is not displayed".formatted(mainPage.getName()));
 
-        Logger.info(LOG_NAME, "Switching to Registration Page");
         mainPage.clickStartLink();
         RegistrationPage registrationPage = new RegistrationPage();
+        Logger.info(LOG_NAME, "Switching to %s".formatted(registrationPage.getName()));
         Assert.assertTrue(registrationPage.state().waitForDisplayed(),
-                "Registration page is not displayed");
+                "%s is not displayed".formatted(registrationPage.getName()));
 
-        LoginForm loginForm = registrationPage.getLoginForm();
-        Assert.assertTrue(loginForm.state().waitForDisplayed(),
-                "Login form is not displayed");
 
         String credential = RandomUtils.generateCredentialString();
-        loginForm.enterPassword(credential);
-        loginForm.enterEmail(credential);
-        loginForm.enterDomain(credential);
+        registrationPage.enterPassword(credential);
+        registrationPage.enterEmail(credential);
+        registrationPage.enterDomain(credential);
 
-        loginForm.clickDomainDropBox();
-        List<String> options = loginForm.getDomainDropBoxOptions();
+        registrationPage.clickDomainDropBox();
+        List<String> options = registrationPage.getDomainDropBoxOptions();
         int numberOfOption = RandomUtils.getRandomInt(0, options.size() - 1);
-        loginForm.clickDomainDropBoxOption(options.get(numberOfOption));
-        loginForm.uncheckAcceptTermsAndConditionsCheckBox();
-        loginForm.clickNextStepButton();
+        registrationPage.clickDomainDropBoxOption(options.get(numberOfOption));
+        registrationPage.uncheckAcceptTermsAndConditionsCheckBox();
+        registrationPage.clickNextStepButton();
 
-        Logger.info(LOG_NAME, "Switching to Avatar and Interests Form");
-        AvatarForm avatarForm = registrationPage.getAvatarForm();
-        Assert.assertTrue(avatarForm.state().waitForDisplayed(),
-                "Avatar form is not displayed");
+        AvatarPage avatarPage = new AvatarPage();
+        Logger.info(LOG_NAME, "Switching to %s".formatted(avatarPage.getName()));
+        Assert.assertTrue(avatarPage.state().waitForDisplayed(),
+                "%s is not displayed".formatted(avatarPage.getName()));
 
         RegistrationTestSchema testData = TestData.getInstance()
                 .getTestSchema(TestDataKeys.registrationTestKey);
 
-        avatarForm.uploadAvatar(testData.avatarFilePath());
-        List<String> interests = new ArrayList<>(avatarForm.getInterestsIdentities());
-        avatarForm.unselectAllInterests();
+        avatarPage.uploadAvatar(testData.avatarFilePath());
+        List<String> interests = new ArrayList<>(avatarPage.getInterestsIdentities());
+        avatarPage.unselectAllInterests();
         Collections.shuffle(interests);
-        avatarForm.selectInterests(interests.subList(0, testData.countInterestToSelect()));
-        avatarForm.clickNextStepButton();
+        avatarPage.selectInterests(interests.subList(0, testData.countInterestToSelect()));
+        avatarPage.clickNextStepButton();
 
-        Logger.info(LOG_NAME, "Switching to Personal Details Form");
-        PersonalDetailsForm personalDetailsForm = registrationPage.getPersonalDetailsForm();
-        Assert.assertTrue(personalDetailsForm.state().waitForDisplayed(),
-                "PersonalDetails form is not displayed");
 
+        PersonalDetailsPage personalDetailsPage = new PersonalDetailsPage();
+        Logger.info(LOG_NAME, "Switching to %s".formatted(personalDetailsPage.getName()));
+        Assert.assertTrue(personalDetailsPage.state().waitForDisplayed(),
+                "%s is not displayed".formatted(personalDetailsPage.getName()));
     }
 }

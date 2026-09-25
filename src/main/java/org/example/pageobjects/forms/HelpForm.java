@@ -11,7 +11,7 @@ public class HelpForm extends Form {
     private final IButton sendToBottomButton =
             AqualityServices.getElementFactory().getButton(
                     By.xpath("//*[@class='help-form__container']//button[contains(@class,'bottom')]"),
-                    "Send To Bottom button");
+                    "Send To Bottom");
 
     public HelpForm() {
         super(FORM_TITLE_LOCATOR, "Help Form");
