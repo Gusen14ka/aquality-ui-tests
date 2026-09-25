@@ -3,9 +3,7 @@ package org.example.utils;
 import org.example.data.ConfigManager;
 import org.example.logger.Logger;
 
-import java.awt.AWTException;
-import java.awt.Robot;
-import java.awt.Toolkit;
+import java.awt.*;
 import java.awt.datatransfer.StringSelection;
 import java.nio.file.Files;
 import java.nio.file.Path;

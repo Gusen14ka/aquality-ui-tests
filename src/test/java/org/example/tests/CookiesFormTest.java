@@ -9,6 +9,7 @@ import org.testng.annotations.Test;
 
 public class CookiesFormTest extends BaseTest {
     private static final String LOG_NAME = "Cookies Form Test";
+
     @Test
     public void testCookiesForm() {
         Logger.info(LOG_NAME, "Starting test");

@@ -8,7 +8,7 @@ import lombok.Getter;
 import org.example.logger.Logger;
 
 public final class TestData {
-    private static final  String LOG_NAME = "TestData";
+    private static final String LOG_NAME = "TestData";
 
     @Getter
     private static final TestData instance = new TestData();

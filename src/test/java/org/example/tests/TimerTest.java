@@ -10,6 +10,7 @@ import org.testng.annotations.Test;
 
 public class TimerTest extends BaseTest {
     private static final String LOG_NAME = "Timer Test";
+
     @Test
     public void testTimer() {
         Logger.info(LOG_NAME, "Starting test");

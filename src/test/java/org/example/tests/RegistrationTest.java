@@ -1,14 +1,14 @@
 package org.example.tests;
 
-import org.example.logger.Logger;
 import org.example.data.TestData;
 import org.example.data.TestDataKeys;
 import org.example.data.schemas.RegistrationTestSchema;
+import org.example.logger.Logger;
 import org.example.pageobjects.forms.AvatarForm;
 import org.example.pageobjects.forms.LoginForm;
 import org.example.pageobjects.forms.PersonalDetailsForm;
-import org.example.pageobjects.pages.RegistrationPage;
 import org.example.pageobjects.pages.MainPage;
+import org.example.pageobjects.pages.RegistrationPage;
 import org.example.utils.RandomUtils;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -19,6 +19,7 @@ import java.util.List;
 
 public class RegistrationTest extends BaseTest {
     private static final String LOG_NAME = "Registration Test";
+
     @Test
     public void registrationTest() {
         Logger.info(LOG_NAME, "Starting test");

@@ -3,9 +3,9 @@ package org.example.utils;
 import org.example.logger.Logger;
 
 import java.net.URISyntaxException;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.net.URL;
 
 public final class ResourceUtils {
     private static final String LOG_NAME = "ResourceUtils";

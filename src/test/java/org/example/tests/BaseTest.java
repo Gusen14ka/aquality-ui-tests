@@ -10,7 +10,7 @@ public abstract class BaseTest {
     @BeforeMethod(alwaysRun = true)
     protected void beforeMethod() {
         AqualityServices.getBrowser().goTo(ConfigManager.getInstance().getCustomConfigSchema().baseUrl());
-        if (ConfigManager.getInstance().getCustomConfigSchema().maximizeWindow()){
+        if (ConfigManager.getInstance().getCustomConfigSchema().maximizeWindow()) {
             AqualityServices.getBrowser().maximize();
         }
     }

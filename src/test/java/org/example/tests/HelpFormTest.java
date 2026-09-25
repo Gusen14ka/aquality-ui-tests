@@ -2,15 +2,16 @@ package org.example.tests;
 
 import org.example.logger.Logger;
 import org.example.pageobjects.forms.HelpForm;
-import org.example.pageobjects.pages.RegistrationPage;
 import org.example.pageobjects.pages.MainPage;
+import org.example.pageobjects.pages.RegistrationPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-public class HelpFormTest extends BaseTest{
+public class HelpFormTest extends BaseTest {
     private static final String LOG_NAME = "Help Form Test";
+
     @Test
-    public void testHelpForm(){
+    public void testHelpForm() {
         Logger.info(LOG_NAME, "Starting test");
         Logger.info(LOG_NAME, "Opening Main Page");
         MainPage mainPage = new MainPage();
