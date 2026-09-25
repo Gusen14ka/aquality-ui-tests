@@ -5,6 +5,6 @@ import org.openqa.selenium.By;
 
 public class PersonalDetailsForm extends Form {
     public PersonalDetailsForm() {
-        super(By.className("personal-details"), "Personal Details form");
+        super(By.className("personal-details__form"), "Personal Details form");
     }
 }

@@ -16,13 +16,13 @@ public class TimerTest extends BaseTest {
         Logger.info(LOG_NAME, "Starting test");
         Logger.info(LOG_NAME, "Opening Main Page");
         MainPage mainPage = new MainPage();
-        Assert.assertTrue(mainPage.state().isDisplayed(),
+        Assert.assertTrue(mainPage.state().waitForDisplayed(),
                 "Main page is not displayed");
 
         Logger.info(LOG_NAME, "Switching to Registration Page");
         mainPage.clickStartLink();
         RegistrationPage registrationPage = new RegistrationPage();
-        Assert.assertTrue(registrationPage.state().isDisplayed(),
+        Assert.assertTrue(registrationPage.state().waitForDisplayed(),
                 "Registration page is not displayed");
 
         String timerValue = registrationPage.getTimerValue();

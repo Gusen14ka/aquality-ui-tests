@@ -15,22 +15,22 @@ public class HelpFormTest extends BaseTest {
         Logger.info(LOG_NAME, "Starting test");
         Logger.info(LOG_NAME, "Opening Main Page");
         MainPage mainPage = new MainPage();
-        Assert.assertTrue(mainPage.state().isDisplayed(),
+        Assert.assertTrue(mainPage.state().waitForDisplayed(),
                 "Main page is not displayed");
 
         Logger.info(LOG_NAME, "Switching to Registration Page");
         mainPage.clickStartLink();
         RegistrationPage registrationPage = new RegistrationPage();
-        Assert.assertTrue(registrationPage.state().isDisplayed(),
+        Assert.assertTrue(registrationPage.state().waitForDisplayed(),
                 "Registration page is not displayed");
 
         HelpForm helpForm = registrationPage.getHelpForm();
-        Assert.assertTrue(helpForm.state().isDisplayed(),
+        Assert.assertTrue(helpForm.state().waitForDisplayed(),
                 "Help form is not displayed");
 
         Logger.info(LOG_NAME, "Closing Help Form");
         helpForm.sendToBottom();
-        Assert.assertFalse(helpForm.state().isDisplayed(),
+        Assert.assertFalse(helpForm.state().waitForDisplayed(),
                 "Help form is still displayed");
     }
 }

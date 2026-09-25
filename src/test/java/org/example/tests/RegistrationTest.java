@@ -25,17 +25,17 @@ public class RegistrationTest extends BaseTest {
         Logger.info(LOG_NAME, "Starting test");
         Logger.info(LOG_NAME, "Opening Main Page");
         MainPage mainPage = new MainPage();
-        Assert.assertTrue(mainPage.state().isDisplayed(),
+        Assert.assertTrue(mainPage.state().waitForDisplayed(),
                 "Main page is not displayed");
 
         Logger.info(LOG_NAME, "Switching to Registration Page");
         mainPage.clickStartLink();
         RegistrationPage registrationPage = new RegistrationPage();
-        Assert.assertTrue(registrationPage.state().isDisplayed(),
+        Assert.assertTrue(registrationPage.state().waitForDisplayed(),
                 "Registration page is not displayed");
 
         LoginForm loginForm = registrationPage.getLoginForm();
-        Assert.assertTrue(loginForm.state().isDisplayed(),
+        Assert.assertTrue(loginForm.state().waitForDisplayed(),
                 "Login form is not displayed");
 
         String credential = RandomUtils.generateCredentialString();
@@ -52,7 +52,7 @@ public class RegistrationTest extends BaseTest {
 
         Logger.info(LOG_NAME, "Switching to Avatar and Interests Form");
         AvatarForm avatarForm = registrationPage.getAvatarForm();
-        Assert.assertTrue(avatarForm.state().isDisplayed(),
+        Assert.assertTrue(avatarForm.state().waitForDisplayed(),
                 "Avatar form is not displayed");
 
         RegistrationTestSchema testData = TestData.getInstance()
@@ -67,7 +67,7 @@ public class RegistrationTest extends BaseTest {
 
         Logger.info(LOG_NAME, "Switching to Personal Details Form");
         PersonalDetailsForm personalDetailsForm = registrationPage.getPersonalDetailsForm();
-        Assert.assertTrue(personalDetailsForm.state().isDisplayed(),
+        Assert.assertTrue(personalDetailsForm.state().waitForDisplayed(),
                 "PersonalDetails form is not displayed");
 
     }
