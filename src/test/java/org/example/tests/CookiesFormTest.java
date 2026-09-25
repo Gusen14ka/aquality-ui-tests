@@ -33,7 +33,7 @@ public class CookiesFormTest extends BaseTest {
 
         Logger.info(LOG_NAME, "Accepting cookies");
         cookiesForm.acceptCookies();
-        Assert.assertFalse(cookiesForm.state().waitForDisplayed(),
+        Assert.assertFalse(cookiesForm.state().isDisplayed(),
                 "Cookies form is still displayed");
     }
 }

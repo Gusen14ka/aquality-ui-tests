@@ -30,7 +30,7 @@ public class HelpFormTest extends BaseTest {
 
         Logger.info(LOG_NAME, "Closing Help Form");
         helpForm.sendToBottom();
-        Assert.assertFalse(helpForm.state().waitForDisplayed(),
+        Assert.assertFalse(helpForm.state().isDisplayed(),
                 "Help form is still displayed");
     }
 }
