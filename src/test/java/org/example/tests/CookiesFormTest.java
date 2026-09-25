@@ -26,14 +26,12 @@ public class CookiesFormTest extends BaseTest {
 
         CookiesForm cookiesForm = registrationPage.getCookiesForm();
         Logger.info(LOG_NAME, "Waiting for cookies form");
-        Assert.assertTrue(cookiesForm.waitForCookies(),
-                "Cookies form did not appear");
         Assert.assertTrue(cookiesForm.state().waitForDisplayed(),
-                "Cookies form is not displayed");
+                "Cookies form did not appear");
 
         Logger.info(LOG_NAME, "Accepting cookies");
         cookiesForm.acceptCookies();
-        Assert.assertFalse(cookiesForm.state().isDisplayed(),
+        Assert.assertFalse(cookiesForm.state().waitForNotDisplayed(),
                 "Cookies form is still displayed");
     }
 }
