@@ -46,9 +46,9 @@ public final class FileDialogUtils {
             robot.keyPress(java.awt.event.KeyEvent.VK_ENTER);
             robot.keyRelease(java.awt.event.KeyEvent.VK_ENTER);
 
-        } catch (AWTException e) {
+        } catch (AWTException exception) {
             throw new IllegalStateException(
-                    "Failed to initialize file dialog automation", e);
+                    "Failed to initialize file dialog automation", exception);
         }
     }
 }

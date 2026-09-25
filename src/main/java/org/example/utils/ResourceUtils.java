@@ -32,9 +32,9 @@ public final class ResourceUtils {
             }
 
             return path;
-        } catch (URISyntaxException e) {
+        } catch (URISyntaxException exception) {
             throw new IllegalArgumentException(
-                    "Invalid resource path: %s".formatted(resourcePath), e);
+                    "Invalid resource path: %s".formatted(resourcePath), exception);
         }
     }
 }
