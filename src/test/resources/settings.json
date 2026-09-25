@@ -6,11 +6,11 @@
 
   "customSettings": {
     "baseUrl": "https://userinyerface.com/",
-    "testDataPath": "testData.json",
-    "passwordLength": 15,
+    "randomStringLength": 15,
     "randomIntMin": 0,
     "randomIntMax": 19,
-    "maximizeWindow": true
+    "maximizeWindow": true,
+    "robotTimeout": 300
   },
 
   "driverSettings": {

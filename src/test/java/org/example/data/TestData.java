@@ -2,6 +2,7 @@ package org.example.data;
 
 import aquality.selenium.core.utilities.ISettingsFile;
 import aquality.selenium.core.utilities.JsonSettingsFile;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.Getter;
 
@@ -18,8 +19,14 @@ public final class TestData {
         this.settingsFile = settingsFile;
     }
 
-    public <T> T getTimerTestSchema(TestDataKeys<T> key) {
-        return objectMapper.convertValue(settingsFile.getValue(key.getKey()), key.getClazz());
+    public <T> T getTestSchema(TestDataKeys<T> key) {
+        try {
+            String json = settingsFile.getValue(key.getKey()).toString();
+            return objectMapper.readValue(json, key.getClazz());
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException(
+                    "Unsuccessful attempt to read test data: %s".formatted(key.getKey()), e);
+        }
     }
 
 }

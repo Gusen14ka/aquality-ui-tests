@@ -1,5 +1,9 @@
 {
+  "registrationTest": {
+    "avatarFilePath": "avatar.png",
+    "countInterestToSelect": 3
+  },
   "timerTest": {
-    "timerInitValue": "00:00"
+    "timerInitValue": "00:00:00"
   }
 }
